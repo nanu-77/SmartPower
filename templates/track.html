@@ -1,0 +1,83 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Track Complaint | SmartPower</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+<nav>
+    <div class="logo">⚡ SmartPower</div>
+    <div class="nav-links">
+        <a href="/">Back to Home</a>
+    </div>
+</nav>
+
+<div class="form-container">
+
+    <h1>Track Complaint</h1>
+    <p>Check the current status of your complaint.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        <p>
+            <label>Complaint ID</label>
+            <input type="text" name="complaint_id"
+                   placeholder="Example: SP-1" required>
+        </p>
+
+        <p>
+            <label>Registered Email</label>
+            <input type="email" name="email"
+                   placeholder="Enter your email" required>
+        </p>
+
+        <button type="submit" class="primary-btn">
+            Track Complaint
+        </button>
+    </form>
+
+    {% if error %}
+        <p style="color:red; margin-top:20px;">
+            {{ error }}
+        </p>
+    {% endif %}
+
+    {% if complaint %}
+
+    <div class="success-message" style="margin-top:25px;">
+
+        <h2>Complaint Details</h2>
+        <br>
+
+        <p><strong>Complaint ID:</strong>
+            SP-{{ complaint.id }}</p>
+
+        <p><strong>Consumer:</strong>
+            {{ complaint.consumer_name }}</p>
+
+        <p><strong>Category:</strong>
+            {{ complaint.category }}</p>
+
+        <p><strong>Location:</strong>
+            {{ complaint.location }}</p>
+
+        <p><strong>Registered On:</strong>
+            {{ complaint.created_at }}</p>
+
+        <p><strong>Status:</strong>
+            {{ complaint.status }}</p>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

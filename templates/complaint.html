@@ -1,0 +1,44 @@
+
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register Complaint | SmartPower</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+
+<nav>
+    <div class="logo">⚡ SmartPower</div>
+    <div class="nav-links">
+        <a href="/">Back to Home</a>
+    </div>
+</nav>
+
+<div class="form-container">
+
+    <h1>Register Complaint</h1>
+    <p>Submit your electricity service issue.</p>
+
+    {% if complaint %}
+    <div class="success-message">
+        Complaint registered successfully!<br>
+        Complaint ID: <strong>SP-{{ complaint.id }}</strong>
+    </div>
+    {% endif %}
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+
+        <button type="submit" class="primary-btn">
+            Submit Complaint
+        </button>
+    </form>
+
+</div>
+
+</body>
+</html>

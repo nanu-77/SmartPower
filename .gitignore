@@ -1,0 +1,19 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.sqlite3
+*.db
+.env
+.env.*
+*.pem
+*.key
+*.p12
+.vscode/
+.DS_Store
+*.log
+media/
+screen shots/
+*.sqlite3-journal
+Screenshot*.png
+/app.py
